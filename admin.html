@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a2a44;
+    color: white;
+    padding: 10px 40px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.admin-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #c4b395;
+    transition: all 0.3s ease;
+}
+
+.admin-logo:hover {
+    transform: rotate(5deg) scale(1.1);
+    border-color: #e3c39d;
+}
+#logout-btn {
+    padding: 8px 16px;
+    background-color: #c4b395;
+    color: #1a2a44;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Main Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+.form-container {
+    flex: 1;
+    max-width: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    align-self: flex-start; /* Stick to the top */
+}
+
+.inventory-container {
+    flex: 2;
+}
+
+/* Form Styles */
+#item-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+#item-form h2 { margin-top: 0; }
+#item-form label { font-weight: bold; margin-bottom: -10px; }
+#item-form input, #item-form textarea, #item-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding */
+}
+#item-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+#save-btn {
+    background-color: #1a2a44;
+    color: white;
+}
+#cancel-btn {
+    background-color: #6c757d;
+    color: white;
+}
+.hidden { display: none; }
+
+
+/* Inventory & Filter Styles */
+.filters {
+    margin-bottom: 20px;
+}
+.filters .filter-btn {
+    padding: 8px 15px;
+    margin: 0 5px 5px 0;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 15px;
+    cursor: pointer;
+}
+.filters .filter-btn.active {
+    background-color: #1a2a44;
+    color: white;
+    border-color: #1a2a44;
+}
+
+/* --- Admin Card Styles */
+#items-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+.admin-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+.admin-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.admin-card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.admin-card-content h3 { margin: 0 0 10px 0; }
+.admin-card-content p { margin: 0 0 5px 0; flex-grow: 1; }
+.admin-card-actions { display: flex; gap: 10px; margin-top: 15px; }
+.admin-card-actions button {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.edit-btn { background-color: #e9ecef; }
+.delete-btn { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb;}
+    
+/* ---------- Mobile (≤768 px) ---------- */
+@media (max-width: 768px) {
+    /* stack form + inventory */
+    .dashboard-container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    /* form takes full width */
+    .form-container {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+
+    /* filters wrap nicely */
+    .filters {
+        margin-bottom: 15px;
+    }
+    .filters .filter-btn {
+        margin: 0 4px 4px 0;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+
+    /* cards grid becomes single-column */
+    #items-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* slimmer card image on phones */
+    .admin-card img {
+        height: 150px;
+    }
+
+    /* responsive navbar for mobile */
+    .navbar {
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        justify-content: center;
+    }
+
+    .admin-logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .navbar h1 {
+        font-size: 1.3em;
+    }
+}
+/* ---------- End mobile ---------- */
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-brand">
+            <img src="../logo.jpeg" alt="Aryan Gold - Admin Dashboard Logo" class="admin-logo">
+            <h1>Admin Dashboard</h1>
+        </div>
+        <button id="logout-btn">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="form-container">
+            <form id="item-form">
+                <h2 id="form-title">Add Jewelry</h2>
+                <input type="hidden" id="item-id">
+                
+                <label for="title">Title</label>
+                <input type="text" id="title" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" rows="4" required></textarea>
+
+                <label for="price">Price (Rs.)</label>
+                <input type="number" id="price" step="0.01" required>
+
+                <label for="imageUrl">Image URL</label>
+                <input type="url" id="imageUrl" required>
+
+                <label for="sketchfabUrl">Sketchfab Embed URL</label>
+                <input type="url" id="sketchfabUrl">
+
+                <label for="category">Select Category</label>
+                <select id="category" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Rings">Rings</option>
+                    <option value="Necklaces">Necklaces</option>
+                    <option value="Earrings">Earrings</option>
+                
+                </select>
+
+                <button type="submit" id="save-btn">Save Item</button>
+                <button type="button" id="cancel-btn" class="hidden">Cancel Edit</button>
+            </form>
+        </div>
+
+        <div class="inventory-container">
+            <h2>Filter by Category</h2>
+            <div class="filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Rings</button>
+                <button class="filter-btn">Necklaces</button>
+                <button class="filter-btn">Earrings</button>
+                <button class="filter-btn">Bracelets</button>
+            </div>
+
+            <h2>Manage Inventory</h2>
+            <div id="items-container"></div>
+        </div>
+    </main>
+
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js"></script>
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/admin.js"></script>       <!-- ← corrected -->
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Gold - Fine Jewelry Showcase</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating logo/name button -->
+    <div id="owner-fab">
+        <img src="logo.jpeg" alt="Aryan Gold - Fine Jewelry Logo" class="brand-logo">
+        <span>Aryan Gold</span>
+    </div>
+    <!-- Contact modal -->
+    <div id="owner-contact-modal" class="modal">
+        <div class="modal-content owner-contact-content">
+            <span class="close-btn">&times;</span>
+            <h2>Owner Contact</h2>
+            <p>Name: <b>Aryan</b></p>
+            <p>Phone: <a href="tel:+919999999999">+91 99999 99999</a></p>
+            <p>Email: <a href="mailto:aryanheli@email.com">aryanheli@email.com</a></p>
+            <button id="directions-btn" class="directions-btn" aria-label="Get directions to Aryan's location">
+                <span class="directions-icon">📍</span>
+                Get Directions
+            </button>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+     <div class="animated-background">
+         <div class="floating-shapes">
+             <div class="floating-shape"></div>
+             <div class="floating-shape"></div>
+             <div class="floating-shape"></div>
+             <div class="floating-shape"></div>
+             <div class="floating-shape"></div>
+         </div>
+         <div class="sparkle-particles">
+             <div class="sparkle"></div>
+             <div class="sparkle"></div>
+             <div class="sparkle"></div>
+             <div class="sparkle"></div>
+             <div class="sparkle"></div>
+         </div>
+     </div>
+
+     <!-- Interactive mouse follower -->
+     <div class="mouse-follower"></div>
+
+     <main>
+         <div id="jewelry-grid" class="grid-container"></div>
+     </main>
+
+    <!-- Floating filter bar -->
+    <div id="floating-filter-bar">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Rings">Rings</button>
+        <button class="filter-btn" data-category="Necklaces">Necklaces</button>
+        <button class="filter-btn" data-category="Earrings">Earrings</button>
+    </div>
+
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body">
+                </div>
+        </div>
+    </div>
+    
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script src="js/event-manager.js"></script>
+    <script src="js/jewelry-manager.js"></script>
+    <script src="js/background-animations.js"></script>
+    <script src="js/owner-contact.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
